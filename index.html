@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <title>Farkle scorekeeper</title>
 <meta name="claude:search" content="A scorekeeper for Farkle, which some people just call dice. One person picks how many are playing, enters names, types each turn's points on a big keypad or taps the dice kept to have them counted, and the scoreboard updates itself, listing players in turn order with their place, or sorted by score. It tracks whose turn it is, the minimum to get on the board, last turns and the winner, with undo and score fixes. Fits one screen on computers and on phones held upright or sideways. Bold red page with a faint dice pattern and ivory panels. Also: score pad, score tracker, Farkel, 10,000 dice game.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#b3161f">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{color-scheme:light;--red:#b3161f;--deep:#8c0d16;--ivory:#fff8ea;--line:#e6d9bf;--ink:#231213;--soft:#6d5552;--gold:#ffcf33}
+/* Space the phone covers: clock and camera at the top, home bar at the bottom, camera at the sides. */
+:root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
+@media(display-mode:standalone) and (orientation:portrait){:root{--st:max(env(safe-area-inset-top,0px),20px)}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;touch-action:manipulation}
 body{margin:0;overflow:hidden;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg transform='translate(52 56) rotate(-14)'%3E%3Crect x='-31.0' y='-31.0' width='62' height='62' rx='12.4' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-16.7' cy='-16.7' r='5.3'/%3E%3Ccircle cx='16.7' cy='-16.7' r='5.3'/%3E%3Ccircle cx='0.0' cy='0.0' r='5.3'/%3E%3Ccircle cx='-16.7' cy='16.7' r='5.3'/%3E%3Ccircle cx='16.7' cy='16.7' r='5.3'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(168 44) rotate(18)'%3E%3Crect x='-22.0' y='-22.0' width='44' height='44' rx='8.8' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-11.9' cy='-11.9' r='3.7'/%3E%3Ccircle cx='11.9' cy='11.9' r='3.7'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(252 104) rotate(-8)'%3E%3Crect x='-29.0' y='-29.0' width='58' height='58' rx='11.6' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-15.7' cy='-15.7' r='4.9'/%3E%3Ccircle cx='15.7' cy='-15.7' r='4.9'/%3E%3Ccircle cx='-15.7' cy='0.0' r='4.9'/%3E%3Ccircle cx='15.7' cy='0.0' r='4.9'/%3E%3Ccircle cx='-15.7' cy='15.7' r='4.9'/%3E%3Ccircle cx='15.7' cy='15.7' r='4.9'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(122 142) rotate(24)'%3E%3Crect x='-25.0' y='-25.0' width='50' height='50' rx='10.0' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-13.5' cy='-13.5' r='4.2'/%3E%3Ccircle cx='0.0' cy='0.0' r='4.2'/%3E%3Ccircle cx='13.5' cy='13.5' r='4.2'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(42 212) rotate(10)'%3E%3Crect x='-27.0' y='-27.0' width='54' height='54' rx='10.8' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-14.6' cy='-14.6' r='4.6'/%3E%3Ccircle cx='14.6' cy='-14.6' r='4.6'/%3E%3Ccircle cx='-14.6' cy='14.6' r='4.6'/%3E%3Ccircle cx='14.6' cy='14.6' r='4.6'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(196 206) rotate(-20)'%3E%3Crect x='-32.0' y='-32.0' width='64' height='64' rx='12.8' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='0.0' cy='0.0' r='5.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(118 256) rotate(-6)'%3E%3Crect x='-20.0' y='-20.0' width='40' height='40' rx='8.0' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-10.8' cy='-10.8' r='3.4'/%3E%3Ccircle cx='10.8' cy='-10.8' r='3.4'/%3E%3Ccircle cx='-10.8' cy='0.0' r='3.4'/%3E%3Ccircle cx='10.8' cy='0.0' r='3.4'/%3E%3Ccircle cx='-10.8' cy='10.8' r='3.4'/%3E%3Ccircle cx='10.8' cy='10.8' r='3.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(262 258) rotate(16)'%3E%3Crect x='-21.0' y='-21.0' width='42' height='42' rx='8.4' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-11.3' cy='-11.3' r='3.6'/%3E%3Ccircle cx='11.3' cy='-11.3' r='3.6'/%3E%3Ccircle cx='0.0' cy='0.0' r='3.6'/%3E%3Ccircle cx='-11.3' cy='11.3' r='3.6'/%3E%3Ccircle cx='11.3' cy='11.3' r='3.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center top;color:var(--ink);font:16px/1.45 ui-rounded,system-ui,sans-serif}
-main{height:100%;max-width:1000px;margin:auto;padding:10px 16px;overflow-y:auto}
+main{height:100%;max-width:1000px;margin:auto;padding:calc(10px + var(--st)) max(16px,var(--sr)) max(10px,var(--sb)) max(16px,var(--sl));overflow-y:auto}
 h1,h2,p{margin:0}
 h1{color:var(--ivory);font-weight:800;font-size:38px;line-height:1.05}
 h2{font-size:20px;font-weight:700}
@@ -170,14 +175,14 @@ h3{margin:4px 0 8px;font-size:16px}
   #sb{max-height:100%}
 }
 @media(orientation:landscape) and (max-height:500px){
-  main{padding:6px 16px}
+  main{padding-top:calc(6px + var(--st));padding-bottom:max(6px,var(--sb))}
   .hero{padding-bottom:6px}.hero h1{font-size:24px}.hero svg{width:58px}
   #setup{max-width:900px}
   #form{flex:1;min-height:200px;padding:10px 14px;display:grid;gap:6px 24px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"count order" "set names" ". names" "start names"}
   #form .ask{grid-area:count}#form .ask+.ask{grid-area:order}
   #form #names{grid-area:names;min-height:0;align-content:start}
   #set{grid-area:set}#start{grid-area:start}
-  #game{gap:6px;--b:clamp(34px,calc((100vh - 154px)/3),64px)}
+  #game{gap:6px;--b:clamp(34px,calc((100vh - 154px - var(--st) - var(--sb))/3),64px)}
   .top h1{font-size:20px}.top button{font-size:15px;min-height:36px;padding:4px 14px}
   .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
   #sb{max-height:100%;min-height:0}
