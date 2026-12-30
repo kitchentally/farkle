@@ -15,7 +15,8 @@
 :root{color-scheme:light;--red:#b3161f;--deep:#8c0d16;--ivory:#fff8ea;--line:#e6d9bf;--ink:#231213;--soft:#6d5552;--gold:#ffcf33}
 /* Space the phone covers: clock and camera at the top, home bar at the bottom, camera at the sides. */
 :root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
-@media(display-mode:standalone) and (orientation:portrait){:root{--st:max(env(safe-area-inset-top,0px),20px)}}
+/* iPhones also blur a strip just below the clock in home screen apps, so start lower there. */
+@media(display-mode:standalone) and (orientation:portrait){:root{--st:calc(env(safe-area-inset-top,0px) + 24px)}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;touch-action:manipulation}
