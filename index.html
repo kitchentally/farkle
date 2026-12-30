@@ -109,7 +109,12 @@ input{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px
 #board{list-style:none;margin:0;padding:0;display:grid;gap:2px;grid-auto-rows:minmax(27px,60px);flex:0 1 auto;min-height:0;overflow-y:auto}
 #board li{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) auto 84px;gap:8px;align-items:center;padding:0 10px 5px;border-radius:8px}
 #board .r{font-weight:700;font-size:14px;line-height:1.5;text-align:center;border-radius:6px;color:var(--soft)}
-#board .first{background:var(--red);color:var(--ivory)}
+#board .p1,#board .p2,#board .p3{color:var(--ivory)}
+#board .p1{background:var(--red)}
+#board .p2{background:#4d5a6b}
+#board .p3{background:#8a4f0f}
+#board .p4{background:var(--line);color:var(--ink)}
+#board .up .p4{background:var(--ivory)}
 #board .n{font-weight:700;font-size:18px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #board .l{color:var(--soft);font-size:14px}
 #board .t{font-weight:800;font-size:22px;text-align:right;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -264,7 +269,7 @@ function draw(){
   $('round').textContent=c.over?'Final score':final?'Last turns':'Round '+(Math.floor(S.turns.length/c.n)+1);
   $('undo').disabled=!S.turns.length;
   $('board').className=c.n>6?'two':'';$('board').style.setProperty('--h',Math.ceil(c.n/2));
-  $('board').innerHTML=order.map(i=>`<li class="${!c.over&&i===c.next?'up':''}"><span class="r ${c.tot[i]&&rank(i)===1?'first':''}">${c.tot[i]?nth(rank(i)):'–'}</span><span class="n">${esc(S.names[i])}</span><span class="l">${c.lastT[i]===null?'':c.lastT[i]?'+'+f(c.lastT[i]):'Farkle'}</span><span class="t">${f(c.tot[i])}</span><span class="bar"><i style="width:${Math.min(100,c.tot[i]/S.goal*100)}%"></i></span></li>`).join('');
+  $('board').innerHTML=order.map(i=>`<li class="${!c.over&&i===c.next?'up':''}"><span class="r ${c.tot[i]?'p'+Math.min(rank(i),4):''}">${c.tot[i]?nth(rank(i)):'–'}</span><span class="n">${esc(S.names[i])}</span><span class="l">${c.lastT[i]===null?'':c.lastT[i]?'+'+f(c.lastT[i]):'Farkle'}</span><span class="t">${f(c.tot[i])}</span><span class="bar"><i style="width:${Math.min(100,c.tot[i]/S.goal*100)}%"></i></span></li>`).join('');
   const fixing=edit>=0,top=Math.max(...c.tot);
   $('entry').hidden=c.over&&!fixing;$('win').hidden=!c.over||fixing;
   const p=fixing?edit%c.n:c.next;
