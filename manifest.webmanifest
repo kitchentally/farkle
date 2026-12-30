@@ -1,0 +1,14 @@
+{
+  "name": "Farkle scorekeeper",
+  "short_name": "Farkle",
+  "description": "Free Farkle scorekeeper for 2 to 12 players.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#b3161f",
+  "theme_color": "#b3161f",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

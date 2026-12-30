@@ -24,6 +24,6 @@ Then open http://localhost:8000.
 
 ## How it's made
 
-The whole app is one file, `index.html`, in plain HTML, CSS and JavaScript. `CLAUDE.md` has the scoring rules and notes on how the code works.
+The whole app is one file, `index.html`, in plain HTML, CSS and JavaScript. The icon and manifest files let you add it to your phone's home screen. `CLAUDE.md` has the scoring rules and notes on how the code works.
 
 I built this with [Claude](https://claude.com), Anthropic's AI assistant.

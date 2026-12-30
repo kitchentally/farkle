@@ -13,6 +13,7 @@ A free web page that keeps score for Farkle, a dice game. Players roll real dice
 ## Current state
 
 - The whole app is one file, `index.html`: HTML, CSS and plain JavaScript. No framework, build step, dependencies or server.
+- The only other site files are for adding it to a phone's home screen: `manifest.webmanifest`, `icon-180.png` (iPhone), `icon-512.png` (Android) and `icon.svg` (the source drawing and browser tab icon). If the drawing changes, export both PNGs again.
 - It began as a Claude artifact. That version is still public, and changes here do not update it.
 - Live at https://kitchentally.github.io/farkle/, hosted on GitHub Pages from the `kitchentally/farkle` repo.
 - **Every push to `main` updates the live site** within a few minutes. Test locally and get my OK before pushing.
@@ -97,5 +98,5 @@ Every rule except the player limits can be changed in Settings.
 
 ## Later, not now
 
-- Installing to the phone's home screen and working offline
+- Working offline
 - A custom domain
