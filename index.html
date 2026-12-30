@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farkle scorekeeper</title>
+<meta name="claude:search" content="A scorekeeper for Farkle, which some people just call dice. One person picks how many are playing, enters names, types each turn's points on a big keypad or taps the dice kept to have them counted, and the scoreboard updates itself, listing players in turn order with their place, or sorted by score. It tracks whose turn it is, the minimum to get on the board, last turns and the winner, with undo and score fixes. Fits one screen on computers and on phones held upright or sideways. Bold red page with a faint dice pattern and ivory panels. Also: score pad, score tracker, Farkel, 10,000 dice game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--red:#b3161f;--deep:#8c0d16;--ivory:#fff8ea;--line:#e6d9bf;--ink:#231213;--soft:#6d5552;--gold:#ffcf33}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg transform='translate(52 56) rotate(-14)'%3E%3Crect x='-31.0' y='-31.0' width='62' height='62' rx='12.4' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-16.7' cy='-16.7' r='5.3'/%3E%3Ccircle cx='16.7' cy='-16.7' r='5.3'/%3E%3Ccircle cx='0.0' cy='0.0' r='5.3'/%3E%3Ccircle cx='-16.7' cy='16.7' r='5.3'/%3E%3Ccircle cx='16.7' cy='16.7' r='5.3'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(168 44) rotate(18)'%3E%3Crect x='-22.0' y='-22.0' width='44' height='44' rx='8.8' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-11.9' cy='-11.9' r='3.7'/%3E%3Ccircle cx='11.9' cy='11.9' r='3.7'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(252 104) rotate(-8)'%3E%3Crect x='-29.0' y='-29.0' width='58' height='58' rx='11.6' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-15.7' cy='-15.7' r='4.9'/%3E%3Ccircle cx='15.7' cy='-15.7' r='4.9'/%3E%3Ccircle cx='-15.7' cy='0.0' r='4.9'/%3E%3Ccircle cx='15.7' cy='0.0' r='4.9'/%3E%3Ccircle cx='-15.7' cy='15.7' r='4.9'/%3E%3Ccircle cx='15.7' cy='15.7' r='4.9'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(122 142) rotate(24)'%3E%3Crect x='-25.0' y='-25.0' width='50' height='50' rx='10.0' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-13.5' cy='-13.5' r='4.2'/%3E%3Ccircle cx='0.0' cy='0.0' r='4.2'/%3E%3Ccircle cx='13.5' cy='13.5' r='4.2'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(42 212) rotate(10)'%3E%3Crect x='-27.0' y='-27.0' width='54' height='54' rx='10.8' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-14.6' cy='-14.6' r='4.6'/%3E%3Ccircle cx='14.6' cy='-14.6' r='4.6'/%3E%3Ccircle cx='-14.6' cy='14.6' r='4.6'/%3E%3Ccircle cx='14.6' cy='14.6' r='4.6'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(196 206) rotate(-20)'%3E%3Crect x='-32.0' y='-32.0' width='64' height='64' rx='12.8' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='0.0' cy='0.0' r='5.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(118 256) rotate(-6)'%3E%3Crect x='-20.0' y='-20.0' width='40' height='40' rx='8.0' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-10.8' cy='-10.8' r='3.4'/%3E%3Ccircle cx='10.8' cy='-10.8' r='3.4'/%3E%3Ccircle cx='-10.8' cy='0.0' r='3.4'/%3E%3Ccircle cx='10.8' cy='0.0' r='3.4'/%3E%3Ccircle cx='-10.8' cy='10.8' r='3.4'/%3E%3Ccircle cx='10.8' cy='10.8' r='3.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(262 258) rotate(16)'%3E%3Crect x='-21.0' y='-21.0' width='42' height='42' rx='8.4' fill='%23a5121b'/%3E%3Cg fill='%23b9202a'%3E%3Ccircle cx='-11.3' cy='-11.3' r='3.6'/%3E%3Ccircle cx='11.3' cy='-11.3' r='3.6'/%3E%3Ccircle cx='0.0' cy='0.0' r='3.6'/%3E%3Ccircle cx='-11.3' cy='11.3' r='3.6'/%3E%3Ccircle cx='11.3' cy='11.3' r='3.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center top;color:var(--ink);font:16px/1.45 ui-rounded,system-ui,sans-serif}
+main{height:100%;max-width:1000px;margin:auto;padding:10px 16px;overflow-y:auto}
+h1,h2,p{margin:0}
+h1{color:var(--ivory);font-weight:800;font-size:38px;line-height:1.05}
+h2{font-size:20px;font-weight:700}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--line);font-weight:500;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #1c5fd0;outline-offset:2px}
+.panel{background:var(--ivory);border-radius:16px;padding:16px}
+dialog{border:0;border-radius:16px;padding:16px;width:min(560px,calc(100% - 32px));max-height:86%;overflow-y:auto;background:var(--ivory);color:var(--ink)}
+dialog::backdrop{background:#23080bb3}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.go{background:var(--gold);font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+#setup{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 10px;flex:none}
+.hero h1{font-size:clamp(20px,6.6vw,38px);white-space:nowrap}
+.hero svg{width:clamp(60px,min(18vw,16vh),120px);flex:none}
+#form{display:flex;flex-direction:column;gap:10px;flex:0 1 auto;min-height:300px;padding:12px 14px}
+#form>*{flex:none}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ask h2{font-size:16px;white-space:nowrap}
+#tip{color:var(--soft);font-size:14px}
+select{appearance:none;flex:none;min-height:46px;padding:6px 42px 6px 14px;border:2px solid var(--line);border-radius:10px;color:var(--ink);font:700 18px ui-rounded,system-ui,sans-serif;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23b3161f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/16px}
+#form #names{list-style:none;margin:0 -5px;padding:5px;display:grid;gap:5px;grid-auto-rows:44px;flex:0 1 auto;min-height:70px;overflow-y:auto}
+#names li{display:flex;gap:6px;align-items:center}
+#names b{width:22px;text-align:center}
+input{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:6px 12px;font-size:17px}
+#names button{width:44px;padding:0;flex:none}
+#names .grip{background:none;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.grip svg{display:block;width:20px;margin:auto;stroke:var(--soft);stroke-width:2.5;stroke-linecap:round;pointer-events:none}
+.bin{display:block;width:18px;margin:auto;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#names.drag li{transition:transform .15s;background:var(--ivory);border-radius:10px}
+#names.drag .held{transition:none;position:relative;z-index:1;box-shadow:0 6px 18px #23121355}
+#set{display:flex;align-items:center;gap:10px;text-align:left}
+#set b{flex:none}
+#sum{font-weight:400;font-size:14px;color:var(--soft)}
+#start{min-height:52px;font-size:19px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.rules label{font-weight:500}
+.check{display:flex;gap:10px;align-items:center;min-height:40px;margin-bottom:4px}
+.check input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--red)}
+.err{color:var(--red);font-weight:500}
+</style>
+<section id="setup" hidden>
+  <div class="hero">
+    <h1>Farkle scorekeeper</h1>
+    <svg viewBox="0 0 150 96" aria-hidden="true">
+      <g transform="rotate(-12 42 52)"><rect x="12" y="24" width="60" height="60" rx="12" fill="#8c0d16"/><rect x="10" y="18" width="60" height="60" rx="12" fill="#fff8ea"/><circle cx="40" cy="48" r="9" fill="#b3161f"/></g>
+      <g transform="rotate(10 108 46)"><rect x="80" y="18" width="60" height="60" rx="12" fill="#8c0d16"/><rect x="78" y="12" width="60" height="60" rx="12" fill="#ffcf33"/><g fill="#231213"><circle cx="93" cy="27" r="5.5"/><circle cx="123" cy="27" r="5.5"/><circle cx="108" cy="42" r="5.5"/><circle cx="93" cy="57" r="5.5"/><circle cx="123" cy="57" r="5.5"/></g></g>
+    </svg>
+  </div>
+  <form class="panel" id="form" autocomplete="off">
+    <div class="ask"><h2><label for="count">How many players?</label></h2><select id="count"></select></div>
+    <div class="ask"><h2>Turn order</h2><p id="tip">Drag the lines to reorder</p></div>
+    <ol id="names"></ol>
+    <button type="button" id="set"><b>Settings</b><span id="sum"></span></button>
+    <button class="go" id="start">Start game</button>
+  </form>
+</section>
+<dialog id="dset" aria-labelledby="t1">
+  <div class="dh"><h2 id="t1">Settings</h2><button data-close>Done</button></div>
+  <div class="rules">
+    <label for="goal">Points to win<input id="goal" inputmode="numeric"></label>
+    <label for="min">Minimum to get in<input id="min" inputmode="numeric"></label>
+  </div>
+  <label class="check" for="last"><input type="checkbox" id="last">Everyone else gets one last turn</label>
+  <label class="check" for="build"><input type="checkbox" id="build">Next player can build on leftover dice</label>
+  <label class="check" for="hot"><input type="checkbox" id="hot">Must roll again when all 6 score</label>
+  <h3>Counting dice</h3>
+  <div class="rules">
+    <label for="ones">Three 1s<input id="ones" inputmode="numeric"></label>
+    <label for="straight">Straight, 1 to 6<input id="straight" inputmode="numeric"></label>
+    <label for="pairs">Three pairs<input id="pairs" inputmode="numeric"></label>
+    <label for="kind">Four or more alike<select id="kind"><option value="double">Doubles</option><option value="flat">1,000 / 2,000 / 3,000</option></select></label>
+  </div>
+  <button id="reset">Back to normal rules</button>
+</dialog>
+
+<style>
+#game{height:100%;max-height:780px;display:flex;flex-direction:column;gap:8px;--b:clamp(34px,6.2vh,58px)}
+.top{display:flex;gap:6px;align-items:center;flex:none;color:var(--ivory)}
+.top h1{font-size:20px;flex:1;white-space:nowrap}
+.top button{background:var(--deep);color:var(--ivory);font-size:14px;padding:8px 10px;white-space:nowrap}
+.cols{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#sb{padding:6px;flex:0 1 auto;min-height:110px;display:flex;flex-direction:column}
+.how{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 2px 10px;flex:none;min-height:34px}
+.how h2{font-size:15px}
+#sort{font-size:14px;min-height:34px;padding:4px 12px}
+#board{list-style:none;margin:0;padding:0;display:grid;gap:2px;grid-auto-rows:minmax(27px,60px);flex:0 1 auto;min-height:0;overflow-y:auto}
+#board li{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) auto 84px;gap:8px;align-items:center;padding:0 10px 5px;border-radius:8px}
+#board .r{font-weight:700;font-size:14px;line-height:1.5;text-align:center;border-radius:6px;color:var(--soft)}
+#board .first{background:var(--red);color:var(--ivory)}
+#board .n{font-weight:700;font-size:18px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#board .l{color:var(--soft);font-size:14px}
+#board .t{font-weight:800;font-size:22px;text-align:right;font-variant-numeric:tabular-nums;line-height:1.1}
+#board .bar{position:absolute;left:10px;right:10px;bottom:2px;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+#board .bar i{display:block;height:100%;background:var(--red)}
+#board .up{background:var(--gold)}
+#board .up .l{color:var(--ink)}
+#side{flex:none}
+#entry{padding:10px 12px 12px}
+.say{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#who{font-size:20px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hint,#gerr{font-size:14px}
+#hint{color:var(--soft)}
+#gerr:empty,#hint:has(+#gerr:not(:empty)){display:none}
+#out{flex:none;min-width:128px;padding:4px 10px;border-radius:10px;background:#fff;border:2px solid var(--line);font-size:30px;font-weight:800;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#pad button{font-size:21px;font-weight:700;min-height:0;height:var(--b);padding:0}
+h3{margin:4px 0 8px;font-size:16px}
+.rules select{width:100%;min-height:44px;font-size:15px;padding:6px 32px 6px 10px;background-position:right 10px center}
+#dice{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:var(--b);gap:6px}
+#dice button{min-height:0;padding:0;font-weight:700}
+#dice svg{display:block;height:calc(var(--b) - 8px);max-height:46px;margin:auto}
+#tray{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:2px;border:2px dashed #cdbb95;border-radius:10px;color:var(--soft);font-size:14px}
+#tray button{flex:1 1 0;max-width:46px;height:100%;background:none}
+#dice #tray svg{width:100%;max-width:36px;height:calc(var(--b) - 12px);max-height:36px}
+#dice .again{grid-column:span 2;background:var(--red);color:var(--ivory)}
+.act small,.way small{display:block;font-size:13px;font-weight:500;line-height:1.2}
+#enter{line-height:1.1}
+#dice .way{grid-column:1/-1;grid-row:span 2;font-size:19px;line-height:1.2}
+#mode{font-size:13px!important;line-height:1.1;padding:0 4px!important}
+.act{display:grid;grid-template-columns:62px 1fr 1.4fr;gap:6px;margin-top:6px}
+.act button{min-height:44px;height:var(--b);padding:0 6px;font-size:16px;font-weight:700}
+#zero{background:var(--ink);color:var(--ivory)}
+#win{text-align:center;padding:24px 16px}
+#win h2{font-size:34px;font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+#win p{margin:8px 0 16px}
+#win button{width:100%;min-height:54px}
+@media(max-width:699px){
+  #board.two{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--h),minmax(27px,60px));column-gap:6px}
+  #board.two li{grid-template-columns:32px minmax(0,1fr) auto;gap:5px;padding-inline:5px}
+  #board.two .l{display:none}
+  #board.two .n{font-size:15px}
+  #board.two .t{font-size:17px}
+}
+@media(min-width:700px){
+  #game{--b:clamp(36px,9.4vh,74px)}
+  .top h1{font-size:26px}.top button{font-size:16px;padding:8px 16px}
+  .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr);gap:12px;align-items:start}
+  #sb{max-height:100%}
+}
+@media(orientation:landscape) and (max-height:500px){
+  main{padding:6px 16px}
+  .hero{padding-bottom:6px}.hero h1{font-size:24px}.hero svg{width:58px}
+  #setup{max-width:900px}
+  #form{flex:1;min-height:200px;padding:10px 14px;display:grid;gap:6px 24px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"count order" "set names" ". names" "start names"}
+  #form .ask{grid-area:count}#form .ask+.ask{grid-area:order}
+  #form #names{grid-area:names;min-height:0;align-content:start}
+  #set{grid-area:set}#start{grid-area:start}
+  #game{gap:6px;--b:clamp(34px,calc((100vh - 154px)/3),64px)}
+  .top h1{font-size:20px}.top button{font-size:15px;min-height:36px;padding:4px 14px}
+  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+  #sb{max-height:100%;min-height:0}
+  .how,#sort{min-height:30px}
+  #board{grid-auto-rows:minmax(25px,60px)}
+  #board.two{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--h),minmax(25px,60px));column-gap:6px}
+  #board.two li{grid-template-columns:32px minmax(0,1fr) auto;gap:5px;padding-inline:5px}
+  #board.two .l{display:none}
+  #board.two .n{font-size:15px}#board.two .t{font-size:17px}
+  #entry{padding:8px 10px 10px}
+  .say{margin-bottom:6px}
+  #pad,#dice{grid-template-columns:repeat(6,1fr)}
+  #tray{grid-column:span 3}
+  #dice .way{grid-column:span 3}
+  .act button{min-height:0}
+  #win{padding:14px}#win h2{font-size:28px}
+  dialog{max-height:94%;padding:12px 16px}
+}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:2px 4px;text-align:right;white-space:nowrap}
+th:first-child{text-align:left;position:sticky;left:0;background:var(--ivory);max-width:110px;overflow:hidden;text-overflow:ellipsis}
+td button{background:none;padding:4px 8px;min-width:44px;text-decoration:underline;text-decoration-color:var(--soft)}
+</style>
+<section id="game" hidden>
+  <div class="top"><h1 id="round"></h1><button id="undo">Undo</button><button id="rounds">Rounds</button><button id="fresh">New game</button></div>
+  <div class="cols">
+    <div class="panel" id="sb">
+      <div class="how"><h2 id="view"></h2><button id="sort"></button></div>
+      <ul id="board" aria-labelledby="view"></ul>
+    </div>
+    <div id="side">
+      <div class="panel" id="entry">
+        <div class="say"><div><p id="who" aria-live="polite"></p><p id="hint"></p><p class="err" id="gerr" role="alert"></p></div><div id="out" aria-live="polite">0</div></div>
+        <div id="pad"></div>
+        <div id="dice" hidden></div>
+        <div class="act"><button id="mode"></button><button id="zero">Farkle (0)</button><button id="cancel" hidden>Cancel</button><button class="go" id="enter">Add score</button></div>
+      </div>
+      <div class="panel" id="win" hidden><h2 id="wname"></h2><p id="wtext"></p><button class="go" id="again">Play again</button></div>
+    </div>
+  </div>
+</section>
+<dialog id="dhist" aria-labelledby="t2">
+  <div class="dh"><h2 id="t2">Every round</h2><button data-close>Done</button></div>
+  <p>Tap a score to fix it.</p><div class="scroll"><table id="tab"></table></div>
+</dialog>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i), KEY='farkle-score-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f=n=>n.toLocaleString('en-US');
+const NORMAL={goal:10000,min:750,last:true,ones:1000,straight:1500,pairs:1500,kind:'double',build:true,hot:true};
+let S={v:2,on:false,names:['',''],...NORMAL,turns:[],left:{}};
+// Browsers that saved the old default minimum of 500 move to 750, but never in the middle of a game.
+const mig=s=>{if(s.v!==2&&!s.on){if(s.min===500)s.min=750;s.v=2}else s.v=s.v||1;return s};
+let typed='',edit=-1,armed=0;
+// Dice counting: rolls already set aside this turn, and the dice kept from the current roll.
+let D={rolls:[],sel:[]};
+const clr=()=>{typed='';D={rolls:[],sel:[]}};
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} window.claude?.hot?.snapshot?.(()=>({S,typed,edit,D}))};
+const ok=s=>s&&Array.isArray(s.names)&&Array.isArray(s.turns);
+
+// Everything on screen is worked out from the list of turns, so undo and fixes always add up.
+function calc(){
+  const n=S.names.length,tot=Array(n).fill(0),lastT=Array(n).fill(null);let cross=-1;
+  S.turns.forEach((v,i)=>{const p=i%n;tot[p]+=v;lastT[p]=v;if(cross<0&&tot[p]>=S.goal)cross=i});
+  const end=cross<0?Infinity:cross+(S.last?n-1:0);
+  return{n,tot,lastT,cross,over:S.turns.length>end,next:S.turns.length%n};
+}
+const before=i=>S.turns.reduce((a,v,j)=>j<i&&j%S.names.length===i%S.names.length?a+v:a,0);
+
+const sum=()=>$('sum').textContent=`${f(S.goal)} to win, ${f(S.min)} to get in${S.last?'':', no last turn'}`;
+const rules=()=>{$('goal').value=S.goal;$('min').value=S.min;$('last').checked=S.last;$('build').checked=S.build;$('hot').checked=S.hot;for(const k of ['ones','straight','pairs','kind'])$(k).value=S[k];sum()};
+let spare=[];
+function setup(){
+  $('count').innerHTML=Array.from({length:11},(_,i)=>`<option value="${i+2}">${i+2}</option>`).join('');$('count').value=S.names.length;
+  $('names').innerHTML=S.names.map((x,i)=>`<li><b>${i+1}</b><button type="button" class="grip" data-grip="${i}" aria-label="Move player ${i+1}: drag, or press the up and down arrow keys"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M2 2h16M2 7h16M2 12h16"/></svg></button><input id="p${i}" data-i="${i}" maxlength="20" aria-label="Player ${i+1} name" placeholder="Player ${i+1}" value="${esc(x)}"><button type="button" data-del="${i}" aria-label="Remove player ${i+1}" ${S.names.length>2?'':'disabled'}><svg class="bin" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 5h16M7 5V2h6v3M4 5l1 15h10l1-15M8 9v7M12 9v7"/></svg></button></li>`).join('');
+  rules();
+}
+function draw(){
+  $('setup').hidden=S.on;$('game').hidden=!S.on;
+  if(!S.on){setup();return}
+  const c=calc(),order=S.names.map((_,i)=>i),byScore=S.sort||c.over;
+  if(byScore)order.sort((a,b)=>c.tot[b]-c.tot[a]||a-b);
+  $('view').textContent=byScore?'Highest score first':'In turn order';
+  $('sort').textContent=S.sort?'Show turn order':'Sort by score';$('sort').hidden=c.over;
+  const rank=i=>1+c.tot.filter(t=>t>c.tot[i]).length;
+  const nth=k=>k+(k>10&&k<14?'th':['th','st','nd','rd'][k%10]||'th');
+  const final=c.cross>=0&&!c.over;
+  $('round').textContent=c.over?'Final score':final?'Last turns':'Round '+(Math.floor(S.turns.length/c.n)+1);
+  $('undo').disabled=!S.turns.length;
+  $('board').className=c.n>6?'two':'';$('board').style.setProperty('--h',Math.ceil(c.n/2));
+  $('board').innerHTML=order.map(i=>`<li class="${!c.over&&i===c.next?'up':''}"><span class="r ${c.tot[i]&&rank(i)===1?'first':''}">${c.tot[i]?nth(rank(i)):'–'}</span><span class="n">${esc(S.names[i])}</span><span class="l">${c.lastT[i]===null?'':c.lastT[i]?'+'+f(c.lastT[i]):'Farkle'}</span><span class="t">${f(c.tot[i])}</span><span class="bar"><i style="width:${Math.min(100,c.tot[i]/S.goal*100)}%"></i></span></li>`).join('');
+  const fixing=edit>=0,top=Math.max(...c.tot);
+  $('entry').hidden=c.over&&!fixing;$('win').hidden=!c.over||fixing;
+  const p=fixing?edit%c.n:c.next;
+  $('who').textContent=fixing?`Fix ${S.names[p]}, round ${Math.floor(edit/c.n)+1}`:`${S.names[p]}'s turn`;
+  $('hint').textContent=fixing?`Was ${f(S.turns[edit])}`:final?`Needs ${f(top-c.tot[p]+50)} to take the lead`:!c.tot[p]&&S.min?`Needs ${f(S.min)} to get in`:`Next: ${S.names[(p+1)%c.n]}`;
+  $('enter').textContent=fixing?'Save fix':'Add score';$('cancel').hidden=!fixing;$('zero').hidden=fixing;
+  if(c.over){
+    const w=S.names.filter((_,i)=>c.tot[i]===top);
+    $('wname').textContent=w.length>1?`${w.join(' and ')} tie!`:`${w[0]} wins!`;
+    $('wtext').textContent=`${f(top)} points in ${Math.ceil(S.turns.length/c.n)} rounds`;
+  }
+  const R=Math.ceil(S.turns.length/c.n);
+  $('rounds').disabled=!R;
+  $('tab').innerHTML='<tr><th>Round</th>'+Array.from({length:R},(_,r)=>`<th>${r+1}</th>`).join('')+'</tr>'+S.names.map((x,i)=>`<tr><th>${esc(x)}</th>`+Array.from({length:R},(_,r)=>{const k=r*c.n+i;return k<S.turns.length?`<td><button data-fix="${k}" aria-label="Fix ${esc(x)}, round ${r+1}">${f(S.turns[k])}</button></td>`:'<td></td>'}).join('')+'</tr>').join('');
+  show();
+}
+// Points for dice kept from one roll, and any faces among them that score nothing.
+function points(sel){
+  const c=[0,0,0,0,0,0,0];sel.forEach(x=>c[x]++);
+  let pts=0;const bad=[];
+  for(let x=1;x<7;x++){
+    const k=c[x],one=x===1?100:x===5?50:0;if(!k)continue;
+    if(k<3){if(one)pts+=one*k;else bad.push(x);continue}
+    const three=x===1?S.ones:x*100,more=k===3?three:S.kind==='flat'?(k-3)*1000:three*2**(k-3);
+    pts+=Math.max(more,three+(k-3)*one);
+  }
+  if(sel.length===6){
+    const all=c.slice(1),special=all.every(k=>k===1)?S.straight:all.every(k=>k%2===0)?S.pairs:0;
+    if(special&&(bad.length||special>pts))return{pts:special,bad:[]};
+  }
+  return{pts,bad};
+}
+const PIP={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+const die=(n,bad)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="${bad?'#e6d9bf':'#fff'}" stroke="${bad?'#b3161f':'#231213'}" stroke-width="2.5"/>${PIP[n].map(([x,y])=>`<circle cx="${20+x*10}" cy="${20+y*10}" r="3.8" fill="${bad?'#b3161f':'#231213'}"/>`).join('')}</svg>`;
+// What the last player passed on, if this player is in and allowed to build on it.
+function passed(){
+  const i=S.turns.length,c=calc();
+  return S.build&&edit<0&&!c.over&&i&&S.left[i-1]&&S.turns[i-1]&&c.tot[c.next]?{pts:S.turns[i-1],dice:S.left[i-1]}:null;
+}
+function tally(){
+  const now=points(D.sel),base=D.from==='pass'?passed():null;
+  const before=(base?base.pts:0)+D.rolls.reduce((a,x)=>a+points(x).pts,0);
+  const used=((base?6-base.dice:0)+D.rolls.reduce((a,x)=>a+x.length,0))%6,left=6-used-D.sel.length;
+  const ok=D.sel.length>0&&!now.bad.length;
+  return{now,before,left,ok,must:ok&&!left&&S.hot};
+}
+function count(){
+  const gift=passed();
+  if(gift&&!D.from){
+    typed='';$('hint').textContent=`${f(gift.pts)} passed with ${gift.dice} ${gift.dice===1?'die':'dice'}`;
+    $('dice').innerHTML=`<button class="way again" data-d="pass">Roll ${gift.dice===1?'the 1 die':`the ${gift.dice} dice`}<small>build on ${f(gift.pts)}</small></button><button class="way" data-d="new">Start fresh<small>roll all 6 dice</small></button>`;
+    $('enter').textContent='Collect';
+    return 0;
+  }
+  const t=tally(),total=t.before+t.now.pts,held=document.activeElement?.dataset?.d;
+  typed=t.ok&&!t.must?String(total):'';
+  $('dice').innerHTML=[1,2,3,4,5,6].map(n=>`<button data-d="${n}" aria-label="Keep a ${n}" ${t.left?'':'disabled'}>${die(n)}</button>`).join('')
+    +`<div id="tray">${D.sel.length?D.sel.map((n,i)=>`<button data-out="${i}" aria-label="Put back the ${n}">${die(n,t.now.bad.includes(n))}</button>`).join(''):D.rolls.length?`Tap what you keep from this roll`:'Tap the dice you keep'}</div>`
+    +`<button data-d="back" ${D.sel.length||D.rolls.length||gift?'':'disabled'}>Back</button><button class="again" data-d="roll" ${t.ok?'':'disabled'}>${t.left?`Roll ${t.left} more`:'Roll all 6'}</button>`;
+  if(held)$('dice').querySelector(`[data-d="${held}"]`)?.focus();
+  $('gerr').textContent=t.now.bad.length?`${t.now.bad.map(n=>n+'s').join(' and ')} need three alike.`:'';
+  if(t.must)$('hint').textContent='All 6 scored! Roll again.';
+  else if(t.before)$('hint').textContent=`${f(t.before)} ${D.rolls.length?'so far':'passed'} + ${f(t.now.pts)} now`;
+  if(edit<0){
+    const c=calc(),next=c.tot[(c.next+1)%c.n]>0;
+    $('enter').innerHTML=typed?`Collect ${f(total)}${S.build&&next&&t.left?`<small>pass ${t.left} ${t.left===1?'die':'dice'}</small>`:''}`:'Collect';
+  }
+  return total;
+}
+function pick(k){
+  if(passed()&&!D.from){if(k==='pass'||k==='new'){D.from=k;draw()}return}
+  if(k==='back'){if(D.sel.length)D.sel.pop();else if(D.rolls.length)D.sel=D.rolls.pop();else delete D.from}
+  else if(k==='roll'){if(tally().ok){D.rolls.push(D.sel);D.sel=[]}}
+  else if(tally().left)D.sel.push(+k);
+  draw();
+}
+function show(){
+  $('pad').hidden=!!S.dice;$('dice').hidden=!S.dice;$('mode').textContent=S.dice?'Use keypad':'Count dice';
+  $('out').textContent=f(S.dice?count():+typed||0);$('enter').disabled=typed==='';save()}
+function key(k){
+  $('gerr').textContent='';
+  if(k==='del')typed=typed.slice(0,-1);
+  else if((typed+k).length<=5)typed=String(+(typed+k));
+  show();
+}
+function submit(v){
+  const c=calc();if(c.over&&edit<0)return;
+  const i=edit>=0?edit:S.turns.length;
+  if(v%50){$('gerr').textContent='Must end in 00 or 50.';return}
+  if(v&&v<S.min&&!before(i)){$('gerr').textContent=`Under ${f(S.min)}, so enter 0.`;return}
+  // Remember how many dice were left over, so the next player can build on them.
+  const over=S.dice&&edit<0&&v?tally().left:0;
+  if(over)S.left[i]=over;else delete S.left[i];
+  S.turns[i]=v;edit=-1;clr();$('gerr').textContent='';draw();
+}
+
+$('pad').innerHTML=['1','2','3','4','5','6','7','8','9','00','0','del'].map(k=>`<button data-k="${k}" ${k==='del'?'aria-label="Delete last digit"':''}>${k==='del'?'⌫':k}</button>`).join('');
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
+$('dice').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.out){D.sel.splice(+b.dataset.out,1);draw()}else pick(b.dataset.d);
+};
+$('mode').onclick=()=>{S.dice=!S.dice;clr();$('gerr').textContent='';draw()};
+$('zero').onclick=()=>submit(0);
+$('enter').onclick=()=>typed!==''&&submit(+typed);
+$('cancel').onclick=()=>{edit=-1;clr();$('gerr').textContent='';draw()};
+$('set').onclick=()=>$('dset').showModal();
+$('rounds').onclick=()=>$('dhist').showModal();
+document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
+$('sort').onclick=()=>{S.sort=!S.sort;draw()};
+$('undo').onclick=()=>{if(edit>=0)edit=-1;else{S.turns.pop();delete S.left[S.turns.length]}clr();$('gerr').textContent='';draw()};
+$('tab').onclick=e=>{const b=e.target.closest('[data-fix]');if(!b)return;edit=+b.dataset.fix;clr();$('gerr').textContent='';$('dhist').close();draw()};
+const toSetup=()=>{S.on=false;S.turns=[];S.left={};mig(S);edit=-1;clr();draw();save();scrollTo(0,0)};
+$('again').onclick=toSetup;
+$('fresh').onclick=()=>{
+  if(armed||calc().over||!S.turns.length){clearTimeout(armed);armed=0;$('fresh').textContent='New game';toSetup();return}
+  $('fresh').textContent='End game?';armed=setTimeout(()=>{armed=0;$('fresh').textContent='New game'},3000);
+};
+document.addEventListener('keydown',e=>{
+  if(!S.on||document.querySelector('dialog[open]')||$('entry').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(S.dice?/^[1-6]$/.test(e.key):/^\d$/.test(e.key))S.dice?pick(e.key):key(e.key);
+  else if(e.key==='Backspace'){e.preventDefault();S.dice?pick('back'):key('del')}
+  else if(e.key==='Enter'&&typed!==''&&e.target.id!=='cancel'){e.preventDefault();submit(+typed)}
+});
+
+$('names').oninput=e=>{S.names[+e.target.dataset.i]=e.target.value;save()};
+$('names').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(!b.dataset.del)return;
+  S.names.splice(+b.dataset.del,1);
+  setup();save();
+};
+const move=(a,b)=>{S.names.splice(b,0,S.names.splice(a,1)[0]);setup();save()};
+let drag=null;
+$('names').onpointerdown=e=>{
+  const g=e.target.closest('.grip');if(!g||e.button||drag)return;
+  const li=[...$('names').children],from=+g.dataset.grip;
+  drag={id:e.pointerId,li,from,to:from,y:e.pageY,h:li[1].offsetTop-li[0].offsetTop};
+  g.setPointerCapture(e.pointerId);$('names').classList.add('drag');li[from].classList.add('held');
+};
+$('names').onpointermove=e=>{
+  const d=drag;if(!d||e.pointerId!==d.id)return;
+  const last=d.li.length-1,dy=Math.max(-d.from*d.h,Math.min((last-d.from)*d.h,e.pageY-d.y));
+  d.to=d.from+Math.round(dy/d.h);
+  d.li.forEach((x,i)=>{x.style.transform=`translateY(${i===d.from?dy:i>d.from&&i<=d.to?-d.h:i<d.from&&i>=d.to?d.h:0}px)`});
+};
+const drop=(e,keep)=>{
+  const d=drag;if(!d||e.pointerId!==d.id)return;
+  drag=null;$('names').classList.remove('drag');
+  if(keep&&d.to!==d.from)move(d.from,d.to);else setup();
+};
+$('names').onpointerup=e=>drop(e,true);
+$('names').onpointercancel=e=>drop(e,false);
+// Names dropped by picking a smaller number come back if a bigger one is picked.
+$('count').onchange=()=>{
+  const n=+$('count').value;
+  if(n<S.names.length)spare=S.names.splice(n).concat(spare);
+  while(S.names.length<n)S.names.push(spare.shift()||'');
+  setup();save();
+};
+$('names').onkeydown=e=>{
+  const g=e.target.closest('.grip'),k={ArrowUp:-1,ArrowDown:1}[e.key];
+  if(g&&k){e.preventDefault();const a=+g.dataset.grip,b=a+k;if(S.names[b]!==undefined){move(a,b);$('names').children[b].querySelector('.grip').focus()}return}
+  if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;const n=$('p'+(+e.target.dataset.i+1));if(n){e.preventDefault();n.focus()}};
+const num=(id,d)=>{const v=parseInt($(id).value.replace(/[^\d]/g,''),10);return isNaN(v)?d:v};
+$('goal').onchange=()=>{S.goal=num('goal',10000)||10000;rules();save()};
+$('min').onchange=()=>{S.min=num('min',0);rules();save()};
+for(const k of ['ones','straight','pairs'])$(k).onchange=()=>{S[k]=num(k,0);rules();save()};
+for(const k of ['build','hot'])$(k).onchange=()=>{S[k]=$(k).checked;save()};
+$('kind').onchange=()=>{S.kind=$('kind').value;save()};
+$('last').onchange=()=>{S.last=$('last').checked;rules();save()};
+$('reset').onclick=()=>{Object.assign(S,NORMAL);rules();save()};
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const n=S.names.map((x,i)=>x.trim()||`Player ${i+1}`);
+  Object.assign(S,{names:n,goal:num('goal',10000)||10000,min:num('min',0),last:$('last').checked,on:true,turns:[],left:{}});
+  clr();edit=-1;document.activeElement?.blur();draw();scrollTo(0,0);
+};
+
+function boot(d){
+  if(ok(d?.S)){S={...S,...mig(d.S)};typed=d.typed||'';if(d.D)D=d.D;edit=d.edit??-1}
+  else try{const s=JSON.parse(localStorage.getItem(KEY));if(ok(s))S={...S,...mig(s)}}catch(e){}
+  draw();save();
+}
+const h=window.claude?.hot;
+h?.ready?h.ready(boot):boot(h?.data);
+}
+</script>
+</body>
+</html>
