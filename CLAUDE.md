@@ -14,7 +14,9 @@ A free web page that keeps score for Farkle, a dice game. Players roll real dice
 
 - The whole app is one file, `index.html`: HTML, CSS and plain JavaScript. No framework, build step, dependencies or server.
 - It began as a Claude artifact. That version is still public, and changes here do not update it.
-- Goal: a live site on GitHub Pages that updates after each push to `main`.
+- Live at https://kitchentally.github.io/farkle/, hosted on GitHub Pages from the `kitchentally/farkle` repo.
+- **Every push to `main` updates the live site** within a few minutes. Test locally and get my OK before pushing.
+- Renaming the organization or the repo breaks the live link. Renaming the organization also loses games saved in people's browsers.
 
 Keep it a single file unless there is a clear reason to split it. If you think there is, make the case first.
 
@@ -89,17 +91,9 @@ Every rule except the player limits can be changed in Settings.
 
 ## Privacy
 
-- This file and the repo's history will be public. Never add real names, emails, or details about me or the players.
-- Before the first commit, check `git config user.name` and `git config user.email`. Use the brand name and GitHub's no-reply email, set for this repo only.
+- This file and the repo's history are public. Never add real names, emails, or details about me or the players.
+- Commits use the brand name, Kitchen Tally, and GitHub's no-reply email, set for this repo only. In a new copy of the repo, check `git config user.name` and `git config user.email` before committing.
 - No analytics, trackers, ads, accounts or outside scripts. Scores stay in the player's browser.
-
-## First session
-
-1. Confirm `index.html` is here and runs locally.
-2. Set the Git identity as described above, then make the first commit.
-3. Help me choose the GitHub account and repo name. The brand name isn't settled, and both appear in the link, so explain what would break if I rename later.
-4. Walk me through publishing on GitHub Pages. Stop for my OK before anything goes public.
-5. Test the live link on a phone.
 
 ## Later, not now
 

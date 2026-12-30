@@ -2,6 +2,8 @@
 
 A free web page that keeps score for Farkle, the dice game. You roll real dice; it does the adding up.
 
+**Use it here: https://kitchentally.github.io/farkle/**
+
 - 2 to 12 players, on one shared phone or computer
 - Type each turn's points, or tap the dice you kept and have them counted
 - Tracks whose turn it is, last turns and the winner
