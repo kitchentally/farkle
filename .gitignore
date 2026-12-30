@@ -1,0 +1,5 @@
+# Mac clutter
+.DS_Store
+
+# Local Claude Code settings, only useful on one computer
+.claude/
