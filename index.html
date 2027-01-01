@@ -48,7 +48,8 @@ dialog::backdrop{background:#23080bb3}
 .hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 10px;flex:none}
 .hero h1{font-size:clamp(20px,6.6vw,38px);white-space:nowrap}
 .hero svg{width:clamp(60px,min(18vw,16vh),120px);flex:none}
-#form{display:flex;flex-direction:column;gap:10px;flex:0 1 auto;min-height:300px;padding:12px 14px}
+#form{display:flex;flex-direction:column;gap:10px;flex:0 1 auto;padding:12px 14px}
+#form.order{min-height:300px}
 #form>*{flex:none}
 .ask{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ask h2{font-size:16px;white-space:nowrap}
@@ -64,10 +65,13 @@ input{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px
 .bin{display:block;width:18px;margin:auto;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #names.drag li{transition:transform .15s;background:var(--ivory);border-radius:10px}
 #names.drag .held{transition:none;position:relative;z-index:1;box-shadow:0 6px 18px #23121355}
-#set{display:flex;align-items:center;gap:10px;text-align:left}
-#set b{flex:none}
-#sum{font-weight:400;font-size:14px;color:var(--soft)}
-#start{min-height:52px;font-size:19px}
+#set,#edit{display:flex;align-items:center;gap:10px;text-align:left}
+#set b,#edit b{flex:none}
+#sum,#roster{font-weight:400;font-size:14px;color:var(--soft)}
+#roster{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.next{display:flex;gap:10px}
+.next button{min-height:52px;font-size:19px}
+#start{flex:1}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .rules label{font-weight:500}
 .check{display:flex;gap:10px;align-items:center;min-height:40px;margin-bottom:4px}
@@ -83,11 +87,12 @@ input{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px
     </svg>
   </div>
   <form class="panel" id="form" autocomplete="off">
-    <div class="ask"><h2><label for="count">How many players?</label></h2><select id="count"></select></div>
-    <div class="ask"><h2>Turn order</h2><p id="tip">Drag the lines to reorder</p></div>
+    <div class="ask" id="ask"><h2><label for="count">How many players?</label></h2><select id="count"></select></div>
+    <button type="button" id="edit"><b>Names and order</b><span id="roster"></span></button>
+    <div class="ask" id="order"><h2>Turn order</h2><p id="tip">Drag the lines to reorder</p></div>
     <ol id="names"></ol>
     <button type="button" id="set"><b>Settings</b><span id="sum"></span></button>
-    <button class="go" id="start">Start game</button>
+    <div class="next"><button type="button" id="back">Back</button><button class="go" id="start">Start game</button></div>
   </form>
 </section>
 <dialog id="dset" aria-labelledby="t1">
@@ -182,10 +187,10 @@ h3{margin:4px 0 8px;font-size:16px}
   main{padding-top:calc(6px + var(--st));padding-bottom:max(6px,var(--sb))}
   .hero{padding-bottom:6px}.hero h1{font-size:24px}.hero svg{width:58px}
   #setup{max-width:900px}
-  #form{flex:1;min-height:200px;padding:10px 14px;display:grid;gap:6px 24px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"count order" "set names" ". names" "start names"}
-  #form .ask{grid-area:count}#form .ask+.ask{grid-area:order}
-  #form #names{grid-area:names;min-height:0;align-content:start}
-  #set{grid-area:set}#start{grid-area:start}
+  #form{padding:10px 14px;display:grid;gap:8px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #ask,.next{grid-column:1/-1}
+  #form.order{flex:1;min-height:200px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  #form #names{min-height:0;align-content:start}
   #game{gap:6px;--b:clamp(34px,calc((100vh - 154px - var(--st) - var(--sb))/3),64px)}
   .top h1{font-size:20px}.top button{font-size:15px;min-height:36px;padding:4px 14px}
   .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
@@ -263,8 +268,13 @@ const before=i=>S.turns.reduce((a,v,j)=>j<i&&j%S.names.length===i%S.names.length
 
 const sum=()=>$('sum').textContent=`${f(S.goal)} to win, ${f(S.min)} to get in${S.last?'':', no last turn'}`;
 const rules=()=>{$('goal').value=S.goal;$('min').value=S.min;$('last').checked=S.last;$('build').checked=S.build;$('hot').checked=S.hot;for(const k of ['ones','straight','pairs','kind'])$(k).value=S[k];sum()};
-let spare=[];
+let spare=[],naming=false;
 function setup(){
+  // The first screen only asks how many are playing. Names and turn order are a second, optional one.
+  $('form').className='panel'+(naming?' order':'');
+  for(const i of ['ask','edit','set'])$(i).hidden=naming;
+  for(const i of ['order','names','back'])$(i).hidden=!naming;
+  $('roster').textContent=S.names.map(x=>x.trim()).filter(x=>x&&!/^Player \d+$/.test(x)).join(', ')||'Optional';
   $('count').innerHTML=Array.from({length:11},(_,i)=>`<option value="${i+2}">${i+2}</option>`).join('');$('count').value=S.names.length;
   $('names').innerHTML=S.names.map((x,i)=>`<li><b>${i+1}</b><button type="button" class="grip" data-grip="${i}" aria-label="Move player ${i+1}: drag, or press the up and down arrow keys"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M2 2h16M2 7h16M2 12h16"/></svg></button><input id="p${i}" data-i="${i}" maxlength="20" aria-label="Player ${i+1} name" placeholder="Player ${i+1}" value="${esc(x)}"><button type="button" data-del="${i}" aria-label="Remove player ${i+1}" ${S.names.length>2?'':'disabled'}><svg class="bin" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 5h16M7 5V2h6v3M4 5l1 15h10l1-15M8 9v7M12 9v7"/></svg></button></li>`).join('');
   rules();
@@ -389,6 +399,8 @@ $('mode').onclick=()=>{S.dice=!S.dice;clr();$('gerr').textContent='';draw()};
 $('zero').onclick=()=>submit(0);
 $('enter').onclick=()=>typed!==''&&submit(+typed);
 $('cancel').onclick=()=>{edit=-1;clr();$('gerr').textContent='';draw()};
+$('edit').onclick=()=>{naming=true;setup();$('back').focus()};
+$('back').onclick=()=>{naming=false;setup();$('edit').focus()};
 $('set').onclick=()=>$('dset').showModal();
 $('rounds').onclick=()=>$('dhist').showModal();
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
@@ -459,7 +471,7 @@ $('form').onsubmit=e=>{
   e.preventDefault();
   const n=S.names.map((x,i)=>x.trim()||`Player ${i+1}`);
   Object.assign(S,{names:n,goal:num('goal',10000)||10000,min:num('min',0),last:$('last').checked,on:true,turns:[],left:{}});
-  clr();edit=-1;document.activeElement?.blur();draw();scrollTo(0,0);
+  clr();edit=-1;naming=false;document.activeElement?.blur();draw();scrollTo(0,0);
 };
 
 function boot(d){
